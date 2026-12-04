@@ -80,7 +80,12 @@ npm run typecheck && npm run lint
 5. Google Cloud Console
    - OAuth 클라이언트 리디렉션 URI: `https://<도메인>/api/auth/callback/google`, `https://<도메인>/api/drive/oauth/callback`
    - Drive API 사용 설정. `drive` 범위는 제한 범위라 공개 출시 전 보안 심사가 필요하다(MVP는 테스트 사용자 등록으로 운영).
-6. `vercel.json`에 Cron 3개(채널 갱신 6시간, 드라이브 폴링 15분, 파일 정리 매일)와 Queues 소비자 2개(일반·PDF)가 정의되어 있다.
+6. `vercel.json`의 Cron 3개(채널 갱신·드라이브 폴링·파일 정리)는 Hobby 플랜에서도 배포되도록 하루 1회로 잡아 두었다. Pro 플랜이면 드라이브 폴링을 `*/15 * * * *`, 채널 갱신을 `0 */6 * * *`로 바꾸면 명세서의 주기가 된다(채널 수명이 6일이라 하루 1회 갱신으로도 끊기지 않는다).
+7. 기본은 `QUEUE_MODE` 미설정(응답 후 `after()`로 같은 함수에서 처리)이다. Vercel Queues를 쓰려면 `QUEUE_MODE=vercel`로 두고 `vercel.json`의 두 소비자 함수에 트리거를 추가한다:
+   ```json
+   "src/app/api/queues/convert-standard/route.ts": { "experimentalTriggers": [{ "type": "queue/v2beta", "topic": "convert-standard" }] },
+   "src/app/api/queues/convert-pdf/route.ts": { "memory": 2048, "experimentalTriggers": [{ "type": "queue/v2beta", "topic": "convert-pdf" }] }
+   ```
 
 드라이브 웹훅은 `APP_BASE_URL`이 `https://`일 때만 채널을 만든다. 로컬·프리뷰에서는 15분 폴링 또는 *지금 확인* 버튼으로 동작한다.
 
