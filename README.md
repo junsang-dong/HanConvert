@@ -1,3 +1,5 @@
+![HanConvert 첫 화면 — 즉시 변환과 일괄 변환](docs/images/hanconvert-home.png)
+
 # HanConvert — 한글 문서 변환기 MVP
 
 HWP·HWPX ↔ Word(DOCX)·PDF·Markdown 변환 웹앱. 여러 파일을 한 번에 올리거나, 구글 드라이브 입력 폴더에 파일을 넣으면 정해 둔 규칙대로 변환한다.
